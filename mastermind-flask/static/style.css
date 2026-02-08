@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 460px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+#message {
+    text-align: center;
+    min-height: 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#message.win {
+    color: #2ecc71;
+}
+
+#message.lose {
+    color: #e74c3c;
+}
+
+/* Board */
+#board {
+    background: #6d4c2a;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 3px solid #4a3218;
+}
+
+.board-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #5a3d1e;
+}
+
+.board-row:last-child {
+    border-bottom: none;
+}
+
+.row-number {
+    width: 24px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #d4a76a;
+}
+
+.row-pegs {
+    display: flex;
+    gap: 8px;
+}
+
+.peg {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #4a3218;
+    border: 2px solid #3a2510;
+}
+
+.feedback-pegs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-left: auto;
+    width: 36px;
+}
+
+.feedback-peg {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #4a3218;
+    border: 1px solid #3a2510;
+}
+
+.feedback-peg.black {
+    background: #1a1a1a;
+    border-color: #000;
+}
+
+.feedback-peg.white {
+    background: #ecf0f1;
+    border-color: #bdc3c7;
+}
+
+/* Peg colors */
+.peg.red, .peg-slot.red { background: #e74c3c; border-color: #c0392b; }
+.peg.blue, .peg-slot.blue { background: #3498db; border-color: #2980b9; }
+.peg.green, .peg-slot.green { background: #2ecc71; border-color: #27ae60; }
+.peg.yellow, .peg-slot.yellow { background: #f1c40f; border-color: #d4ac0d; }
+.peg.orange, .peg-slot.orange { background: #e67e22; border-color: #d35400; }
+.peg.purple, .peg-slot.purple { background: #9b59b6; border-color: #8e44ad; }
+
+/* Controls */
+#controls {
+    background: #34495e;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+#current-guess {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.peg-slot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px dashed #7f8c8d;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.peg-slot:hover {
+    transform: scale(1.1);
+}
+
+.peg-slot.empty {
+    background: transparent;
+}
+
+#palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.color-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-btn:hover {
+    transform: scale(1.15);
+}
+
+.color-btn.selected {
+    border-color: #ecf0f1;
+    transform: scale(1.15);
+}
+
+#buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#submit-btn {
+    background: #2ecc71;
+    color: #fff;
+}
+
+#clear-btn {
+    background: #e67e22;
+    color: #fff;
+}
+
+#new-game-btn {
+    background: #3498db;
+    color: #fff;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+/* Secret row */
+#secret-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #34495e;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+#secret-row.hidden {
+    display: none;
+}
+
+#secret-pegs {
+    display: flex;
+    gap: 8px;
+}
+
+#secret-pegs .peg {
+    width: 36px;
+    height: 36px;
+}

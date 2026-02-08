@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastermind</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mastermind</h1>
+
+        <div id="message"></div>
+
+        <div id="board">
+            <!-- Rows are rendered by JS -->
+        </div>
+
+        <div id="controls">
+            <div id="current-guess">
+                <div class="peg-slot empty" data-index="0"></div>
+                <div class="peg-slot empty" data-index="1"></div>
+                <div class="peg-slot empty" data-index="2"></div>
+                <div class="peg-slot empty" data-index="3"></div>
+            </div>
+
+            <div id="palette">
+                <div class="color-btn" data-color="red" style="background:#e74c3c"></div>
+                <div class="color-btn" data-color="blue" style="background:#3498db"></div>
+                <div class="color-btn" data-color="green" style="background:#2ecc71"></div>
+                <div class="color-btn" data-color="yellow" style="background:#f1c40f"></div>
+                <div class="color-btn" data-color="orange" style="background:#e67e22"></div>
+                <div class="color-btn" data-color="purple" style="background:#9b59b6"></div>
+            </div>
+
+            <div id="buttons">
+                <button id="submit-btn" disabled>Submit Guess</button>
+                <button id="clear-btn">Clear</button>
+                <button id="new-game-btn">New Game</button>
+            </div>
+        </div>
+
+        <div id="secret-row" class="hidden">
+            <span>Secret code:</span>
+            <div id="secret-pegs"></div>
+        </div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>
